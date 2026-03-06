@@ -1,0 +1,40 @@
+{
+  "client_config": {
+    "version": "1.0",
+    "business_name": "Ben's Electrical Solutions",
+    "industry": "Electrical Service Provider",
+    "timezone": "string",
+    "business_hours": {
+      "mon_fri": "string",
+      "sat_sun": "string"
+    }
+  },
+  "routing_rules": {
+    "primary_transfer_number": "string",
+    "emergency_transfer_number": "string",
+    "after_hours_fallback": "string",
+    "transfer_timeout_seconds": 60
+  },
+  "operational_definitions": {
+    "emergency_triggers": [
+      "Total power loss",
+      "Burning smells",
+      "Sparking panels",
+      "Exposed wiring"
+    ],
+    "create_servicetrade_job": "boolean",
+    "collect_address_on_emergency": true,
+    "services_handled": [
+      "Residential",
+      "Commercial",
+      "Service calls",
+      "Projects"
+    ]
+  },
+  "questions_or_unknowns": [
+    "Confirmed business hours and timezone.",
+    "Primary and emergency transfer phone numbers.",
+    "ServiceTrade integration requirements (when to create jobs).",
+    "After-hours routing fallback (voicemail or cell phone)."
+  ]
+}

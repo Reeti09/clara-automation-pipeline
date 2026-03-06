@@ -1,0 +1,44 @@
+{
+  "client_config": {
+    "version": "2.1",
+    "business_name": "Ben's Electrical Solutions",
+    "industry": "Electrical Service Provider",
+    "timezone": "Mountain Time (MST)",
+    "business_hours": {
+      "mon_fri": "8:00 AM - 5:00 PM",
+      "sat_sun": "Closed (Shelley Exception Only)"
+    }
+  },
+  "routing_rules": {
+    "primary_transfer_number": "403-870-8494",
+    "emergency_transfer_number": "403-870-8494",
+    "after_hours_fallback": "Clara Information Gathering",
+    "transfer_timeout_seconds": 60,
+    "notifications": {
+      "email": "info@benselectricsolutionsteam.com",
+      "sms_enabled": true,
+      "sms_recipient": "403-870-8494"
+    }
+  },
+  "operational_definitions": {
+    "pricing": {
+      "visit_fee": 115,
+      "visit_includes": "Call-out + first 30 mins labor",
+      "additional_labor_30m": 49,
+      "additional_labor_60m": 98,
+      "mention_policy": "on_inquiry_only"
+    },
+    "emergency_policy": {
+      "standard_after_hours": "Closed",
+      "exclusive_exception": "Shelley / G&M Pressure Washing",
+      "emergency_triggers": [
+        "Total power loss",
+        "Burning smells",
+        "Sparking panels"
+      ]
+    },
+    "create_servicetrade_job": true,
+    "collect_address_on_emergency": true
+  },
+  "questions_or_unknowns": []
+}

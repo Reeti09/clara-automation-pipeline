@@ -1,0 +1,24 @@
+{
+  "client_config": {
+    "version": "1.0",
+    "business_name": "string",
+    "industry": "string (e.g., Fire Protection, HVAC)",
+    "timezone": "string",
+    "business_hours": {
+      "mon_fri": "string",
+      "sat_sun": "string"
+    }
+  },
+  "routing_rules": {
+    "primary_transfer_number": "string",
+    "emergency_transfer_number": "string",
+    "after_hours_fallback": "string (e.g., voicemail, technician_cell)",
+    "transfer_timeout_seconds": 60
+  },
+  "operational_definitions": {
+    "emergency_triggers": ["list of phrases/scenarios"],
+    "create_servicetrade_job": "boolean",
+    "collect_address_on_emergency": true
+  },
+  "questions_or_unknowns": ["list of missing details"]
+}

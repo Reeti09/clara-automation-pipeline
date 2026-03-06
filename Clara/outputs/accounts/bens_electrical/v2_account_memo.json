@@ -1,0 +1,13 @@
+{
+  "account_id": "BEN-ELEC-001",
+  "company_name": "Ben's Electrical Solutions",
+  "business_hours": "Mon-Fri 8am-5pm MST",
+  "office_address": "17119 Sundown Road, SE Calgary",
+  "services_supported": ["Residential", "Commercial", "EV Chargers", "Hot Tubs"],
+  "emergency_definition": ["Total power loss", "Burning smells", "Sparking panels"],
+  "emergency_routing_rules": "Transfer to 403-870-8494; fallback to SMS notification",
+  "integration_constraints": "Sync with Jobber; preferred email notifications",
+  "pricing": "$115 visit fee (includes 30m), then $49 per 30m",
+  "questions_or_unknowns": [],
+  "notes": "After-hours calls restricted to Shelley/G&M Pressure Washing only."
+}

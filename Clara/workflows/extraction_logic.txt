@@ -1,0 +1,33 @@
+# CLARA Extraction & Logic Engine
+
+This document outlines the specific LLM prompts and rules used to process the Commercial Customer Onboarding dataset.
+
+## 1. Pipeline A: Demo-to-v1 Extraction
+Purpose: Extract directional intent while maintaining "No-Hallucination" hygiene.
+
+Prompt Template:
+"Analyze the provided Demo Transcript. Extract information into the following JSON schema: {clara_schema.json}. 
+RULES:
+1. Only fill fields where data is explicitly stated.
+2. If a phone number, business hour, or address is not mentioned, use 'string' or null.
+3. Identify 'questions_or_unknowns' for any missing operational data required for the Retell agent setup.
+4. Extract 'emergency_triggers' based on the client's industry and pain points discussed."
+
+## 2. Pipeline B: Onboarding-to-v2 Update
+Purpose: Apply operational precision and perform a "Deep Merge" of new data.
+
+Prompt Template:
+"Take the existing v1_account_memo.json and the new Onboarding Chat/Audio transcript. 
+Update the configuration to v2. 
+RULES:
+1. Replace all 'string' or null placeholders with confirmed data (Numbers, Hours, Names).
+2. Apply overrides: if the client specifies a new routing rule (e.g., 'Only transfer Shelley after hours'), update the emergency_policy.
+3. Update versioning metadata to v2.0.
+4. Generate a 'Changelog' summarizing every field that was modified."
+
+## 3. Decision Logic Template (Prompt Hygiene)
+Rules for the Final Retell Agent:
+- If current_time is within business_hours -> Transfer to Primary Number.
+- If current_time is After Hours -> Verify caller identity against 'exclusive_exception'.
+- If transfer fails -> Execute 'fallback_protocol' (SMS + Email notification).
+- Only mention 'pricing' if the caller explicitly inquires.
